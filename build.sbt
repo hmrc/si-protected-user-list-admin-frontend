@@ -1,7 +1,7 @@
 import uk.gov.hmrc.DefaultBuildSettings
 
 ThisBuild / majorVersion := 0
-ThisBuild / scalaVersion := "3.3.6"
+ThisBuild / scalaVersion := "3.3.7"
 ThisBuild / scalacOptions += "-Wconf:msg=Flag.*repeatedly:s"
 
 lazy val microservice = Project("si-protected-user-list-admin-frontend", file("."))
@@ -9,6 +9,7 @@ lazy val microservice = Project("si-protected-user-list-admin-frontend", file(".
   .settings(CodeCoverageSettings.settings *)
   .settings(
     libraryDependencies ++= AppDependencies(),
+    dependencyOverrides ++= AppDependencies.overrides,
     retrieveManaged := true,
     // https://www.scala-lang.org/2021/01/12/configuring-and-suppressing-warnings.html
     // suppress warnings in generated routes files
@@ -33,5 +34,6 @@ lazy val it = project
   .settings(DefaultBuildSettings.itSettings())
   .settings(
     Test / parallelExecution := false,
-    Test / fork := false
+    Test / fork := false,
+    dependencyOverrides ++= AppDependencies.overrides
   )
