@@ -16,7 +16,6 @@ lazy val microservice = Project("si-protected-user-list-admin-frontend", file(".
     scalacOptions += "-Wconf:src=routes/.*:s",
     scalacOptions += "-Wconf:msg=unused import&src=html/.*:s",
     scalacOptions += "-Wconf:msg=unused import&src=routes/.*:s",
-
     pipelineStages := Seq(gzip),
     scalafmtOnCompile := true,
     PlayKeys.playDefaultPort := 8508,
